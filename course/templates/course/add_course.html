@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Course</title>
+</head>
+<body>
+    <h1>Add Course Registration</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        Student Name:
+        <input type="text" name="student_name" required>
+        <br><br>
+
+        Register Number:
+        <input type="text" name="register_number" required>
+        <br><br>
+
+        Course Name:
+        <input type="text" name="course_name" required>
+        <br><br>
+
+        Department:
+        <input type="text" name="department" required>
+        <br><br>
+
+        Semester:
+        <input type="number" name="semester" min="1" required>
+        <br><br>
+
+        Email:
+        <input type="email" name="email" required>
+        <br><br>
+
+        <button type="submit">Save Registration</button>
+    </form>
+
+    <br>
+    <a href="{% url 'home' %}">Back to Home</a>
+</body>
+</html>

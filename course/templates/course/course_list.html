@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course List</title>
+</head>
+<body>
+    <h1>All Course Registrations</h1>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>ID</th>
+            <th>Student Name</th>
+            <th>Register Number</th>
+            <th>Course</th>
+            <th>Department</th>
+            <th>Semester</th>
+            <th>Email</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for course in courses %}
+        <tr>
+            <td>{{ course.id }}</td>
+            <td>{{ course.student_name }}</td>
+            <td>{{ course.register_number }}</td>
+            <td>{{ course.course_name }}</td>
+            <td>{{ course.department }}</td>
+            <td>{{ course.semester }}</td>
+            <td>{{ course.email }}</td>
+
+            <td>
+                <a href="{% url 'edit_course' course.id %}">Edit</a>
+
+                <form method="POST"
+                      action="{% url 'delete_course' course.id %}"
+                      style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="8">No registrations found</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="{% url 'add_course' %}">Add New Registration</a>
+
+    <br><br>
+    <a href="{% url 'home' %}">Back to Home</a>
+</body>
+</html>
